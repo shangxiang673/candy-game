@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>糖果消消乐 - 在线小游戏</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #ffcc00, #ff6699);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .game-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+        }
+        
+        .game-board-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .stats-panel {
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .stats-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            font-size: 1.3rem;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        
+        .stats-item:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+        
+        .stats-value {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: #ffcc00;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        canvas {
+            display: block;
+            border-radius: 15px;
+            background-color: rgba(0, 0, 0, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            max-width: 100%;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #ff3366, #ff9933);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #33ccff, #3366ff);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .instructions h2 {
+            margin-bottom: 15px;
+            color: #ffcc00;
+            font-size: 1.8rem;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .instructions i {
+            color: #ffcc00;
+            margin-right: 10px;
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            width: 100%;
+        }
+        
+        .game-over {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            border-radius: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+        
+        .game-over.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .game-over-content {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .game-over h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+        
+        .game-over p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .game-area {
+                flex-direction: column;
+            }
+            
+            .game-board-container, .stats-panel {
+                max-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-candy-cane"></i> 糖果消消乐</h1>
+            <p class="subtitle">匹配三个或更多相同颜色的糖果来消除它们，获得高分！</p>
+        </header>
+        
+        <div class="game-area">
+            <div class="game-board-container">
+                <canvas id="gameCanvas" width="500" height="500"></canvas>
+                <div class="game-over" id="gameOverScreen">
+                    <div class="game-over-content">
+                        <h2 id="gameOverTitle">游戏结束</h2>
+                        <p id="gameOverMessage">你的最终得分: <span id="finalScore">0</span></p>
+                        <button class="btn btn-primary" id="restartBtn">
+                            <i class="fas fa-redo"></i> 重新开始
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-panel">
+                <div class="stats-item">
+                    <span><i class="fas fa-star"></i> 当前分数</span>
+                    <span class="stats-value" id="score">0</span>
+                </div>
+                <div class="stats-item">
+                    <span><i class="fas fa-footsteps"></i> 剩余步数</span>
+                    <span class="stats-value" id="moves">20</span>
+                </div>
+                <div class="stats-item">
+                    <span><i class="fas fa-clock"></i> 游戏时间</span>
+                    <span class="stats-value" id="timer">60</span>
+                </div>
+                <div class="stats-item">
+                    <span><i class="fas fa-trophy"></i> 最高分数</span>
+                    <span class="stats-value" id="highScore">0</span>
+                </div>
+                <div class="stats-item">
+                    <span><i class="fas fa-bullseye"></i> 当前目标</span>
+                    <span class="stats-value">1000 分</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" id="hintBtn">
+                <i class="fas fa-lightbulb"></i> 提示 (剩余: <span id="hintCount">3</span>)
+            </button>
+            <button class="btn btn-secondary" id="shuffleBtn">
+                <i class="fas fa-random"></i> 重新排列
+            </button>
+            <button class="btn btn-primary" id="newGameBtn">
+                <i class="fas fa-plus-circle"></i> 新游戏
+            </button>
+        </div>
+        
+        <div class="instructions">
+            <h2><i class="fas fa-info-circle"></i> 游戏说明</h2>
+            <ul>
+                <li><i class="fas fa-mouse-pointer"></i> <strong>玩法：</strong>点击两个相邻的糖果交换位置，如果交换后能形成三个或更多相同颜色的直线，糖果将被消除。</li>
+                <li><i class="fas fa-bullseye"></i> <strong>目标：</strong>在步数或时间用完前获得尽可能高的分数。</li>
+                <li><i class="fas fa-star"></i> <strong>计分规则：</strong>一次性消除的糖果越多，获得的分数越高。连续消除可获得额外分数。</li>
+                <li><i class="fas fa-lightbulb"></i> <strong>提示：</strong>点击提示按钮可获得一个可能的匹配建议。</li>
+                <li><i class="fas fa-redo"></i> <strong>重新排列：</strong>当没有可移动的匹配时，可以重新排列棋盘上的糖果。</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>糖果消消乐 © 2023 | 使用HTML5 Canvas开发 | 建议使用Chrome或Edge浏览器获得最佳体验</p>
+        </footer>
+    </div>
+
+    <script>
+        // 游戏配置
+        const config = {
+            rows: 8,
+            cols: 8,
+            candySize: 60,
+            candyTypes: 6,
+            minMatch: 3,
+            initialMoves: 20,
+            initialTime: 60,
+            initialHints: 3
+        };
+
+        // 游戏状态
+        let gameState = {
+            board: [],
+            selectedCandy: null,
+            score: 0,
+            moves: config.initialMoves,
+            time: config.initialTime,
+            hints: config.initialHints,
+            highScore: localStorage.getItem('candyCrushHighScore') || 0,
+            isGameActive: true,
+            timerInterval: null,
+            isSwapping: false,
+            lastMatchScore: 0,
+            consecutiveMatches: 0
+        };
+
+        // 糖果颜色定义
+        const candyColors = [
+            '#FF5252', // 红色
+            '#FF4081', // 粉色
+            '#E040FB', // 紫色
+            '#7C4DFF', // 深紫
+            '#536DFE', // 蓝色
+            '#40C4FF', // 浅蓝
+            '#18FFFF', // 青色
+            '#64FFDA', // 青绿
+            '#69F0AE', // 绿色
+            '#B2FF59', // 浅绿
+            '#EEFF41', // 黄色
+            '#FFD740', // 橙色
+        ];
+
+        // DOM元素
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+        const movesElement = document.getElementById('moves');
+        const timerElement = document.getElementById('timer');
+        const highScoreElement = document.getElementById('highScore');
+        const hintCountElement = document.getElementById('hintCount');
+        const gameOverScreen = document.getElementById('gameOverScreen');
+        const finalScoreElement = document.getElementById('finalScore');
+        const gameOverTitle = document.getElementById('gameOverTitle');
+        const gameOverMessage = document.getElementById('gameOverMessage');
+
+        // 初始化游戏
+        function initGame() {
+            // 清除之前的计时器
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+            }
+            
+            // 重置游戏状态
+            gameState = {
+                board: [],
+                selectedCandy: null,
+                score: 0,
+                moves: config.initialMoves,
+                time: config.initialTime,
+                hints: config.initialHints,
+                highScore: localStorage.getItem('candyCrushHighScore') || 0,
+                isGameActive: true,
+                timerInterval: null,
+                isSwapping: false,
+                lastMatchScore: 0,
+                consecutiveMatches: 0
+            };
+            
+            // 更新UI
+            updateUI();
+            
+            // 创建游戏板
+            createBoard();
+            
+            // 确保没有初始匹配
+            while (findMatches().length > 0) {
+                createBoard();
+            }
+            
+            // 开始计时器
+            startTimer();
+            
+            // 隐藏游戏结束屏幕
+            gameOverScreen.classList.remove('active');
+            
+            // 绘制初始游戏板
+            drawBoard();
+        }
+
+        // 创建游戏板
+        function createBoard() {
+            gameState.board = [];
+            for (let row = 0; row < config.rows; row++) {
+                gameState.board[row] = [];
+                for (let col = 0; col < config.cols; col++) {
+                    // 随机分配糖果类型
+                    gameState.board[row][col] = {
+                        type: Math.floor(Math.random() * config.candyTypes),
+                        row: row,
+                        col: col,
+                        x: col * config.candySize,
+                        y: row * config.candySize
+                    };
+                }
+            }
+        }
+
+        // 绘制游戏板
+        function drawBoard() {
+            // 清除画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制网格背景
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+            for (let row = 0; row < config.rows; row++) {
+                for (let col = 0; col < config.cols; col++) {
+                    if ((row + col) % 2 === 0) {
+                        ctx.fillRect(col * config.candySize, row * config.candySize, config.candySize, config.candySize);
+                    }
+                }
+            }
+            
+            // 绘制糖果
+            for (let row = 0; row < config.rows; row++) {
+                for (let col = 0; col < config.cols; col++) {
+                    const candy = gameState.board[row][col];
+                    drawCandy(candy);
+                }
+            }
+            
+            // 绘制选中的糖果边框
+            if (gameState.selectedCandy) {
+                const { row, col } = gameState.selectedCandy;
+                ctx.strokeStyle = '#FFD700';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(
+                    col * config.candySize + 2,
+                    row * config.candySize + 2,
+                    config.candySize - 4,
+                    config.candySize - 4
+                );
+            }
+            
+            // 绘制网格线
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.lineWidth = 1;
+            
+            // 垂直线
+            for (let col = 0; col <= config.cols; col++) {
+                ctx.beginPath();
+                ctx.moveTo(col * config.candySize, 0);
+                ctx.lineTo(col * config.candySize, config.rows * config.candySize);
+                ctx.stroke();
+            }
+            
+            // 水平线
+            for (let row = 0; row <= config.rows; row++) {
+                ctx.beginPath();
+                ctx.moveTo(0, row * config.candySize);
+                ctx.lineTo(config.cols * config.candySize, row * config.candySize);
+                ctx.stroke();
+            }
+        }
+
+        // 绘制单个糖果
+        function drawCandy(candy) {
+            const x = candy.col * config.candySize;
+            const y = candy.row * config.candySize;
+            const size = config.candySize;
+            
+            // 糖果主体
+            const gradient = ctx.createRadialGradient(
+                x + size/2, y + size/2, 5,
+                x + size/2, y + size/2, size/2
+            );
+            gradient.addColorStop(0, '#FFFFFF');
+            gradient.addColorStop(0.3, candyColors[candy.type]);
+            gradient.addColorStop(1, darkenColor(candyColors[candy.type], 30));
+            
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.roundRect(x + 5, y + 5, size - 10, size - 10, 15);
+            ctx.fill();
+            
+            // 糖果高光
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.beginPath();
+            ctx.ellipse(x + size/3, y + size/3, size/6, size/8, 0, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // 颜色变暗函数
+        function darkenColor(color, percent) {
+            const num = parseInt(color.slice(1), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) - amt;
+            const G = (num >> 8 & 0x00FF) - amt;
+            const B = (num & 0x0000FF) - amt;
+            
+            return `#${(
+                0x1000000 +
+                (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+                (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+                (B < 255 ? (B < 1 ? 0 : B) : 255)
+            ).toString(16).slice(1)}`;
+        }
+
+        // 处理点击事件
+        canvas.addEventListener('click', handleCanvasClick);
+
+        function handleCanvasClick(event) {
+            if (!gameState.isGameActive || gameState.isSwapping) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            
+            const col = Math.floor(x / config.candySize);
+            const row = Math.floor(y / config.candySize);
+            
+            if (row >= 0 && row < config.rows && col >= 0 && col < config.cols) {
+                if (!gameState.selectedCandy) {
+                    // 选择第一个糖果
+                    gameState.selectedCandy = { row, col };
+                } else {
+                    // 检查是否相邻
+                    const selected = gameState.selectedCandy;
+                    const isAdjacent = 
+                        (Math.abs(selected.row - row) === 1 && selected.col === col) ||
+                        (Math.abs(selected.col - col) === 1 && selected.row === row);
+                    
+                    if (isAdjacent) {
+                        // 交换糖果
+                        swapCandies(selected.row, selected.col, row, col);
+                        gameState.selectedCandy = null;
+                    } else {
+                        // 选择不同的糖果
+                        gameState.selectedCandy = { row, col };
+                    }
+                }
+                
+                drawBoard();
+            }
+        }
+
+        // 交换糖果
+        function swapCandies(row1, col1, row2, col2) {
+            gameState.isSwapping = true;
+            
+            // 交换数组中的糖果
+            const temp = gameState.board[row1][col1];
+            gameState.board[row1][col1] = gameState.board[row2][col2];
+            gameState.board[row2][col2] = temp;
+            
+            // 更新糖果位置
+            gameState.board[row1][col1].row = row1;
+            gameState.board[row1][col1].col = col1;
+            gameState.board[row2][col2].row = row2;
+            gameState.board[row2][col2].col = col2;
+            
+            // 检查匹配
+            const matches = findMatches();
+            
+            if (matches.length > 0) {
+                // 有效交换，减少步数
+                gameState.moves--;
+                updateUI();
+                
+                // 处理匹配
+                processMatches(matches);
+                
+                // 检查游戏是否结束
+                checkGameEnd();
+            } else {
+                // 无效交换，换回来
+                setTimeout(() => {
+                    const temp = gameState.board[row1][col1];
+                    gameState.board[row1][col1] = gameState.board[row2][col2];
+                    gameState.board[row2][col2] = temp;
+                    
+                    gameState.board[row1][col1].row = row1;
+                    gameState.board[row1][col1].col = col1;
+                    gameState.board[row2][col2].row = row2;
+                    gameState.board[row2][col2].col = col2;
+                    
+                    gameState.isSwapping = false;
+                    drawBoard();
+                }, 300);
+            }
+        }
+
+        // 查找匹配
+        function findMatches() {
+            const matches = [];
+            
+            // 检查水平匹配
+            for (let row = 0; row < config.rows; row++) {
+                for (let col = 0; col < config.cols - 2; col++) {
+                    const candyType = gameState.board[row][col].type;
+                    if (
+                        candyType === gameState.board[row][col + 1].type &&
+                        candyType === gameState.board[row][col + 2].type
+                    ) {
+                        // 找到匹配的开始
+                        let matchLength = 3;
+                        while (
+                            col + matchLength < config.cols &&
+                            gameState.board[row][col + matchLength].type === candyType
+                        ) {
+                            matchLength++;
+                        }
+                        
+                        // 将匹配添加到列表
+                        for (let i = 0; i < matchLength; i++) {
+                            matches.push({ row, col: col + i });
+                        }
+                        
+                        col += matchLength - 1;
+                    }
+                }
+            }
+            
+            // 检查垂直匹配
+            for (let col = 0; col < config.cols; col++) {
+                for (let row = 0; row < config.rows - 2; row++) {
+                    const candyType = gameState.board[row][col].type;
+                    if (
+                        candyType === gameState.board[row + 1][col].type &&
+                        candyType === gameState.board[row + 2][col].type
+                    ) {
+                        // 找到匹配的开始
+                        let matchLength = 3;
+                        while (
+                            row + matchLength < config.rows &&
+                            gameState.board[row + matchLength][col].type === candyType
+                        ) {
+                            matchLength++;
+                        }
+                        
+                        // 将匹配添加到列表
+                        for (let i = 0; i < matchLength; i++) {
+                            matches.push({ row: row + i, col });
+                        }
+                        
+                        row += matchLength - 1;
+                    }
+                }
+            }
+            
+            // 去重（有些糖果可能同时属于水平和垂直匹配）
+            const uniqueMatches = [];
+            const seen = new Set();
+            
+            for (const match of matches) {
+                const key = `${match.row},${match.col}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    uniqueMatches.push(match);
+                }
+            }
+            
+            return uniqueMatches;
+        }
+
+        // 处理匹配
+        function processMatches(matches) {
+            if (matches.length === 0) {
+                gameState.isSwapping = false;
+                gameState.consecutiveMatches = 0;
+                drawBoard();
+                return;
+            }
+            
+            // 计算分数
+            const baseScore = 100;
+            const matchScore = baseScore * matches.length;
+            const comboBonus = gameState.consecutiveMatches * 50;
+            const totalScore = matchScore + comboBonus;
+            
+            gameState.score += totalScore;
+            gameState.lastMatchScore = totalScore;
+            gameState.consecutiveMatches++;
+            
+            // 更新UI
+            updateUI();
+            
+            // 显示分数动画
+            showScoreAnimation(matches, totalScore);
+            
+            // 移除匹配的糖果
+            for (const match of matches) {
+                gameState.board[match.row][match.col] = null;
+            }
+            
+            // 重新绘制
+            drawBoard();
+            
+            // 下落新糖果
+            setTimeout(() => {
+                dropCandies();
+                
+                // 填充新糖果
+                setTimeout(() => {
+                    fillEmptySpaces();
+                    
+                    // 检查新的匹配
+                    setTimeout(() => {
+                        const newMatches = findMatches();
+                        if (newMatches.length > 0) {
+                            // 连续匹配
+                            processMatches(newMatches);
+                        } else {
+                            gameState.isSwapping = false;
+                            gameState.consecutiveMatches = 0;
+                            drawBoard();
+                        }
+                    }, 300);
+                }, 300);
+            }, 500);
+        }
+
+        // 糖果下落
+        function dropCandies() {
+            for (let col = 0; col < config.cols; col++) {
+                let emptySpaces = 0;
+                
+                // 从底部向上检查
+                for (let row = config.rows - 1; row >= 0; row--) {
+                    if (gameState.board[row][col] === null) {
+                        emptySpaces++;
+                    } else if (emptySpaces > 0) {
+                        // 将糖果下移
+                        const candy = gameState.board[row][col];
+                        candy.row += emptySpaces;
+                        gameState.board[row + emptySpaces][col] = candy;
+                        gameState.board[row][col] = null;
+                    }
+                }
+            }
+            
+            drawBoard();
+        }
+
+        // 填充空位
+        function fillEmptySpaces() {
+            for (let row = 0; row < config.rows; row++) {
+                for (let col = 0; col < config.cols; col++) {
+                    if (gameState.board[row][col] === null) {
+                        gameState.board[row][col] = {
+                            type: Math.floor(Math.random() * config.candyTypes),
+                            row: row,
+                            col: col,
+                            x: col * config.candySize,
+                            y: row * config.candySize
+                        };
+                    }
+                }
+            }
+            
+            drawBoard();
+        }
+
+        // 显示分数动画
+        function showScoreAnimation(matches, score) {
+            // 在实际游戏中，这里会有更复杂的动画
+            // 为了简化，我们只更新分数显示
+            updateUI();
+        }
+
+        // 开始计时器
+        function startTimer() {
+            gameState.timerInterval = setInterval(() => {
+                if (gameState.isGameActive) {
+                    gameState.time--;
+                    updateUI();
+                    
+                    if (gameState.time <= 0) {
+                        endGame(false);
+                    }
+                }
+            }, 1000);
+        }
+
+        // 检查游戏是否结束
+        function checkGameEnd() {
+            if (gameState.moves <= 0) {
+                endGame(false);
+            } else if (gameState.score >= 1000) {
+                endGame(true);
+            }
+        }
+
+        // 结束游戏
+        function endGame(isWin) {
+            gameState.isGameActive = false;
+            clearInterval(gameState.timerInterval);
+            
+            // 更新最高分
+            if (gameState.score > gameState.highScore) {
+                gameState.highScore = gameState.score;
+                localStorage.setItem('candyCrushHighScore', gameState.highScore);
+            }
+            
+            // 显示游戏结束屏幕
+            gameOverTitle.textContent = isWin ? '恭喜你赢了！' : '游戏结束';
+            gameOverMessage.textContent = isWin ? 
+                `你成功达到了目标分数！最终得分: ${gameState.score}` : 
+                `步数或时间用完了。最终得分: ${gameState.score}`;
+            finalScoreElement.textContent = gameState.score;
+            
+            gameOverScreen.classList.add('active');
+        }
+
+        // 更新UI
+        function updateUI() {
+            scoreElement.textContent = gameState.score;
+            movesElement.textContent = gameState.moves;
+            timerElement.textContent = gameState.time;
+            highScoreElement.textContent = gameState.highScore;
+            hintCountElement.textContent = gameState.hints;
+        }
+
+        // 提示功能
+        document.getElementById('hintBtn').addEventListener('click', function() {
+            if (!gameState.isGameActive || gameState.hints <= 0) return;
+            
+            gameState.hints--;
+            updateUI();
+            
+            // 查找可能的匹配
+            const hint = findHint();
+            if (hint) {
+                // 高亮显示提示
+                gameState.selectedCandy = { row: hint.row, col: hint.col };
+                drawBoard();
+                
+                // 2秒后取消选择
+                setTimeout(() => {
+                    gameState.selectedCandy = null;
+                    drawBoard();
+                }, 2000);
+            }
+        });
+
+        // 查找提示
+        function findHint() {
+            // 简单的提示算法：查找可能的匹配
+            for (let row = 0; row < config.rows; row++) {
+                for (let col = 0; col < config.cols; col++) {
+                    // 检查与右侧糖果交换
+                    if (col < config.cols - 1) {
+                        // 模拟交换
+                        const temp = gameState.board[row][col];
+                        gameState.board[row][col] = gameState.board[row][col + 1];
+                        gameState.board[row][col + 1] = temp;
+                        
+                        // 检查匹配
+                        const matches = findMatches();
+                        
+                        // 恢复交换
+                        gameState.board[row][col + 1] = gameState.board[row][col];
+                        gameState.board[row][col] = temp;
+                        
+                        if (matches.length > 0) {
+                            return { row, col };
+                        }
+                    }
+                    
+                    // 检查与下方糖果交换
+                    if (row < config.rows - 1) {
+                        // 模拟交换
+                        const temp = gameState.board[row][col];
+                        gameState.board[row][col] = gameState.board[row + 1][col];
+                        gameState.board[row + 1][col] = temp;
+                        
+                        // 检查匹配
+                        const matches = findMatches();
+                        
+                        // 恢复交换
+                        gameState.board[row + 1][col] = gameState.board[row][col];
+                        gameState.board[row][col] = temp;
+                        
+                        if (matches.length > 0) {
+                            return { row, col };
+                        }
+                    }
+                }
+            }
+            
+            return null;
+        }
+
+        // 重新排列功能
+        document.getElementById('shuffleBtn').addEventListener('click', function() {
+            if (!gameState.isGameActive || gameState.isSwapping) return;
+            
+            // 保存当前棋盘
+            const oldBoard = JSON.parse(JSON.stringify(gameState.board));
+            
+            // 尝试重新排列直到没有匹配
+            let attempts = 0;
+            do {
+                // 随机打乱棋盘
+                for (let row = 0; row < config.rows; row++) {
+                    for (let col = 0; col < config.cols; col++) {
+                        const randomRow = Math.floor(Math.random() * config.rows);
+                        const randomCol = Math.floor(Math.random() * config.cols);
+                        
+                        // 交换糖果
+                        const temp = gameState.board[row][col];
+                        gameState.board[row][col] = gameState.board[randomRow][randomCol];
+                        gameState.board[randomRow][randomCol] = temp;
+                        
+                        // 更新位置
+                        if (gameState.board[row][col]) {
+                            gameState.board[row][col].row = row;
+                            gameState.board[row][col].col = col;
+                        }
+                        if (gameState.board[randomRow][randomCol]) {
+                            gameState.board[randomRow][randomCol].row = randomRow;
+                            gameState.board[randomRow][randomCol].col = randomCol;
+                        }
+                    }
+                }
+                attempts++;
+            } while (findMatches().length > 0 && attempts < 10);
+            
+            // 如果无法找到无匹配的排列，恢复原棋盘
+            if (attempts >= 10) {
+                gameState.board = oldBoard;
+            }
+            
+            drawBoard();
+        });
+
+        // 新游戏按钮
+        document.getElementById('newGameBtn').addEventListener('click', initGame);
+        
+        // 重新开始按钮
+        document.getElementById('restartBtn').addEventListener('click', initGame);
+
+        // 初始化Canvas圆角矩形方法
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
+                if (width < 2 * radius) radius = width / 2;
+                if (height < 2 * radius) radius = height / 2;
+                
+                this.beginPath();
+                this.moveTo(x + radius, y);
+                this.arcTo(x + width, y, x + width, y + height, radius);
+                this.arcTo(x + width, y + height, x, y + height, radius);
+                this.arcTo(x, y + height, x, y, radius);
+                this.arcTo(x, y, x + width, y, radius);
+                this.closePath();
+                
+                return this;
+            }
+        }
+
+        // 页面加载时初始化游戏
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>
